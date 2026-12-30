@@ -1,44 +1,863 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" translate="no">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Sistem Administrasi SSC Padangsidimpuan</title>
-    <style>
-        body, html {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            height: 100%;
-            background-color: #f4f4f9;
-        }
-
-        .iframe-wrapper {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100vh;
-            height: 100dvh;
-            -webkit-overflow-scrolling: touch;
-            overflow-y: auto;
-        }
-
-        .iframe-container {
-            width: 100%;
-            height: 100%;
-            border: none;
-            display: block;
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Sistem Administrasi SSC Cab. Padangsidimpuan</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#004030">
+    <meta name="referrer" content="no-referrer">
+    <!-- Halaman hanya boleh memuat berkas dari repo ini dan hanya boleh menghubungi Apps Script. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com https://accounts.google.com; base-uri 'none'; form-action 'none'">
+    <link rel="preconnect" href="https://script.google.com" crossorigin>
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="bootstrap.min.css">
+    <link rel="stylesheet" href="bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css?v=2026.12.30-3">
 </head>
-<body>
-    <div class="iframe-wrapper">
-        <iframe 
-            class="iframe-container" 
-            src="https://script.google.com/macros/s/AKfycbw8aPfxQ0fDOIxfkiNeHHkirwkoK1DQuZeu1ea5-hDiWb71vwz3f7W4W3WgQecMITr83Q/exec" 
-            allowfullscreen>
-        </iframe>
+<body class="di-login">
+
+    <main id="login-screen">
+        <form id="form-login" class="login-card" data-kirim="handleLogin">
+            <svg class="logo-ssc" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo SSC" viewBox="0 0 140 199"><path fill="#ADD036" d="M33.7 190.2C31.8 190.0 29.2 189.6 27.7 189.3C27.1 189.1 26.4 189.0 26.1 189.0C25.5 189.0 23.1 187.7 22.5 187.1C22.0 186.5 22.0 186.4 22.0 185.6C22.2 183.8 23.5 182.3 32.7 173.5C36.1 170.2 41.0 165.0 42.4 163.2C42.9 162.6 45.2 159.4 45.6 158.8C47.5 155.9 48.0 155.1 48.6 154.2C49.4 152.8 52.0 147.7 52.0 147.5C52.0 147.4 52.3 146.6 52.7 145.8C53.1 144.9 53.6 143.9 53.7 143.4C53.9 143.0 54.1 142.2 54.2 141.8C54.4 141.4 54.7 140.4 55.1 139.5C55.4 138.7 55.8 137.2 56.0 136.3C56.2 135.4 56.4 134.5 56.5 134.4C56.8 133.7 57.8 129.6 58.1 127.8C58.2 126.8 58.4 125.5 58.6 124.9C60.5 117.2 59.6 106.5 57.0 107.1C56.5 107.2 53.1 109.3 49.3 111.8C48.8 112.1 48.0 112.6 47.5 112.9C41.0 117.0 34.9 124.8 33.9 130.2C33.5 132.2 33.0 134.4 32.6 135.6C32.4 136.0 32.2 137.1 32.0 137.8C31.8 138.6 31.4 139.9 31.1 140.8C30.7 141.6 30.3 142.8 30.0 143.4C28.3 147.7 25.1 151.6 22.2 152.8C21.1 153.2 15.8 153.0 14.8 152.5C9.2 149.5 7.6 144.9 9.6 138.1C9.8 137.4 10.0 136.6 10.0 136.4C10.0 136.3 10.5 135.0 11.1 133.7C11.7 132.4 12.2 131.3 12.2 131.3C12.2 131.2 12.6 130.5 13.1 129.7C13.6 128.9 14.0 128.1 14.0 128.1C14.0 128.0 16.9 124.0 18.0 122.4C20.7 118.9 29.0 110.7 32.4 108.3C35.7 105.9 37.0 104.9 38.1 104.1C38.6 103.7 39.3 103.2 39.6 103.1C40.2 102.8 41.9 101.7 43.8 100.4C44.3 100.0 45.3 99.4 46.0 99.0C46.7 98.6 47.6 98.0 48.1 97.6C48.6 97.3 49.1 97.0 49.2 97.0C49.3 97.0 50.0 96.6 50.7 96.2C53.0 94.8 54.8 93.6 56.1 93.0C56.7 92.7 57.6 92.2 58.0 91.9C58.4 91.6 59.1 91.2 59.6 91.0C60.4 90.6 61.6 89.9 64.8 87.9C65.6 87.4 66.3 87.0 66.4 87.0C66.4 87.0 67.1 86.6 67.9 86.1C68.7 85.6 69.4 85.2 69.4 85.2C69.5 85.2 70.1 84.8 70.8 84.4C71.5 83.9 73.1 82.9 74.2 82.2C78.1 79.7 78.5 79.4 84.6 74.8C89.1 71.3 94.5 66.2 96.0 64.0C96.2 63.7 96.7 63.0 97.1 62.5C97.5 62.0 97.9 61.4 98.0 61.2C98.1 61.0 98.4 60.5 98.7 60.0C99.4 59.0 102.0 53.8 102.0 53.5C102.0 53.3 102.2 52.7 102.4 52.1C104.0 48.0 104.3 45.8 104.0 40.4C103.7 35.9 102.9 34.0 99.9 31.5C98.4 30.2 97.6 29.0 96.6 26.9C95.1 23.4 97.1 16.7 101.0 12.6C103.6 9.8 107.6 8.4 111.4 9.0C115.8 9.6 119.2 14.9 120.0 22.2C120.6 28.8 120.2 39.3 119.2 43.0C118.9 44.0 118.5 45.4 118.3 46.2C117.9 48.1 117.1 50.6 116.6 51.6C116.4 52.1 116.1 52.8 116.0 53.2C115.9 53.7 115.5 54.7 115.0 55.6C114.6 56.4 114.1 57.4 114.0 57.8C113.9 58.1 113.4 59.0 113.0 59.7C112.6 60.5 112.2 61.3 112.1 61.6C111.9 61.9 111.4 62.8 110.9 63.5C110.4 64.3 109.9 65.2 109.7 65.6C106.6 71.3 97.8 80.9 91.7 85.2C90.0 86.4 88.7 87.7 88.4 88.4C87.9 89.6 88.4 97.2 89.4 103.0C89.7 104.9 90.0 106.9 90.1 107.6C90.1 108.2 90.3 109.1 90.4 109.6C90.5 110.0 90.7 110.8 90.8 111.2C90.8 111.6 91.1 112.9 91.3 114.0C91.6 115.1 91.9 116.8 92.0 117.6C92.2 119.0 92.6 121.2 93.3 123.8C93.5 124.5 93.8 125.9 93.9 126.8C94.2 128.5 94.6 130.5 95.3 133.0C95.5 133.6 95.8 134.9 96.0 136.0C96.2 137.1 96.6 138.8 96.9 139.8C97.2 140.9 97.7 142.6 97.9 143.6C98.1 144.6 98.6 146.4 99.1 147.6C99.5 148.8 99.9 150.3 100.1 150.9C100.2 151.5 100.7 152.8 101.1 153.7C101.6 154.6 102.0 155.6 102.1 155.8C102.4 156.9 104.1 158.7 105.3 159.3C106.7 159.9 107.3 160.0 110.8 160.1C114.2 160.2 115.0 160.3 117.6 160.9C118.8 161.1 119.5 161.4 120.5 162.0C121.3 162.5 122.1 163.0 122.4 163.1C123.1 163.4 125.3 165.4 126.5 166.7C129.8 170.5 132.2 176.9 130.8 178.5C130.2 179.1 129.5 179.2 115.4 179.2C98.6 179.2 96.9 179.0 94.2 177.5C94.0 177.3 93.6 177.1 93.3 177.1C90.8 176.3 86.9 171.5 85.9 168.1C85.7 167.4 85.3 165.8 84.9 164.7C84.5 163.1 84.3 162.0 84.1 159.8C83.8 156.6 83.5 154.3 83.3 153.0C83.3 152.5 83.2 150.1 83.2 147.7C83.2 142.5 83.0 139.2 82.5 136.9C82.3 136.0 82.1 134.9 82.1 134.4C81.9 133.0 81.1 131.6 80.0 130.8C77.6 129.0 74.1 130.5 71.9 134.3C71.0 136.0 70.0 137.9 70.0 138.1C70.0 138.2 69.6 139.1 69.2 140.1C68.7 141.1 68.2 142.4 68.0 143.1C67.8 143.7 67.3 145.3 66.9 146.5C66.5 147.7 66.1 149.4 65.9 150.1C65.8 150.9 65.6 151.6 65.5 151.8C65.2 152.4 64.1 156.3 64.0 157.5C63.9 158.2 63.7 159.1 63.6 159.5C62.9 161.6 62.2 164.9 62.0 166.5C61.9 167.5 61.7 168.8 61.5 169.4C60.9 171.6 60.3 174.4 60.0 176.3C59.7 178.1 59.3 179.4 58.2 182.4C57.3 184.7 52.3 188.1 48.9 188.8C42.0 190.2 38.3 190.5 33.7 190.2ZM38.9 92.6C38.8 92.3 39.0 92.1 39.5 91.7C39.9 91.4 40.8 90.6 41.5 89.9C42.2 89.3 43.3 88.3 43.9 87.8C44.5 87.3 45.4 86.6 45.9 86.2C46.9 85.2 51.5 81.6 52.3 81.0C53.3 80.3 60.6 73.8 62.3 72.0C63.1 71.3 66.1 68.5 68.1 66.7C69.1 65.9 70.1 64.7 72.9 61.4C73.3 60.9 73.8 60.2 73.9 59.9C74.0 59.7 74.5 59.0 74.9 58.5C75.3 58.0 75.8 57.3 75.9 57.0C76.0 56.7 76.3 55.7 76.7 54.8C77.7 52.5 77.7 50.0 76.7 48.6C75.9 47.3 76.5 46.8 77.6 47.9C78.1 48.3 78.7 48.8 79.1 49.0C80.6 50.1 83.3 54.4 83.8 56.7C84.0 57.6 84.0 60.9 83.8 61.8C83.0 65.5 78.6 70.7 73.3 74.3C72.9 74.5 71.9 75.2 71.1 75.8C70.2 76.4 69.4 76.9 69.2 76.9C69.1 77.0 68.4 77.4 67.7 77.9C67.0 78.3 66.0 78.9 65.6 79.1C65.1 79.3 64.2 79.8 63.6 80.2C63.0 80.7 62.4 81.0 62.3 81.0C62.2 81.0 61.8 81.2 61.5 81.4C60.9 81.8 59.9 82.3 55.2 84.7C52.7 86.1 48.4 88.4 48.2 88.5C48.1 88.6 47.8 88.8 47.4 88.9C47.0 89.0 46.1 89.5 45.3 90.0C44.6 90.5 43.7 90.9 43.3 91.0C43.0 91.1 42.2 91.5 41.5 92.0C40.1 92.8 39.1 93.1 38.9 92.6Z"/><path fill="#FACB12" d="M32.9 78.7C32.8 78.6 32.9 78.3 33.1 78.0C33.3 77.8 34.1 76.6 34.9 75.4C35.7 74.3 36.8 72.8 37.3 72.3C37.8 71.7 38.7 70.6 39.3 69.7C39.9 68.8 40.9 67.6 41.4 67.1C41.9 66.5 42.7 65.5 43.2 64.8C43.8 64.0 44.6 63.0 45.0 62.6C45.4 62.1 46.2 61.1 46.8 60.4C52.8 53.1 58.2 48.4 62.1 46.8C62.4 46.7 63.5 46.2 64.4 45.8C66.8 44.8 70.3 44.6 72.1 45.5C74.5 46.6 75.9 48.8 75.9 51.2C75.8 53.7 73.7 58.5 72.6 58.5C72.3 58.5 71.9 58.1 71.8 57.7C71.6 57.1 70.2 55.7 69.4 55.4C67.9 54.8 62.3 55.7 61.8 56.5C61.7 56.6 61.2 56.8 60.6 57.0C58.0 57.9 51.8 62.2 46.2 67.1C45.6 67.6 44.0 69.0 42.6 70.2C41.3 71.3 39.6 72.9 38.8 73.6C38.1 74.3 37.2 75.1 36.9 75.3C36.6 75.6 35.6 76.4 34.7 77.3C33.6 78.3 33.0 78.8 32.9 78.7Z"/></svg>
+            <h1 class="login-judul">Sistem Administrasi<br>SSC Padangsidimpuan</h1>
+            <p class="login-tahun">Tahun Ajaran 2026/2027</p>
+
+            <label class="login-label" for="login-username">Username</label>
+            <div class="input-ikon">
+                <span class="input-ikon-kotak"><i class="bi bi-person"></i></span>
+                <input type="text" id="login-username" placeholder="Masukkan username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+            </div>
+            <label class="login-label" for="login-password">Password</label>
+            <div class="input-ikon">
+                <span class="input-ikon-kotak"><i class="bi bi-lock"></i></span>
+                <input type="password" id="login-password" placeholder="Masukkan password" autocomplete="current-password" required>
+            </div>
+            <label class="login-ingat"><input type="checkbox" id="login-ingat"> Tetap masuk di perangkat ini</label>
+            <div id="login-alert" class="login-pesan" role="alert"></div>
+            <button type="submit" id="btn-login" class="login-tombol">Masuk</button>
+            <div id="login-server" class="login-server" role="alert" hidden>
+                <strong id="login-server-judul"></strong>
+                <span id="login-server-isi"></span>
+                <div><button type="button" class="login-coba" data-klik="cek-server">Coba Lagi</button></div>
+            </div>
+            <p id="login-versi" class="login-versi"></p>
+        </form>
+    </main>
+
+    <div id="main-application">
+        <header class="navbar-atas">
+            <svg class="logo-ssc" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo SSC" viewBox="0 0 140 199"><path fill="#ADD036" d="M33.7 190.2C31.8 190.0 29.2 189.6 27.7 189.3C27.1 189.1 26.4 189.0 26.1 189.0C25.5 189.0 23.1 187.7 22.5 187.1C22.0 186.5 22.0 186.4 22.0 185.6C22.2 183.8 23.5 182.3 32.7 173.5C36.1 170.2 41.0 165.0 42.4 163.2C42.9 162.6 45.2 159.4 45.6 158.8C47.5 155.9 48.0 155.1 48.6 154.2C49.4 152.8 52.0 147.7 52.0 147.5C52.0 147.4 52.3 146.6 52.7 145.8C53.1 144.9 53.6 143.9 53.7 143.4C53.9 143.0 54.1 142.2 54.2 141.8C54.4 141.4 54.7 140.4 55.1 139.5C55.4 138.7 55.8 137.2 56.0 136.3C56.2 135.4 56.4 134.5 56.5 134.4C56.8 133.7 57.8 129.6 58.1 127.8C58.2 126.8 58.4 125.5 58.6 124.9C60.5 117.2 59.6 106.5 57.0 107.1C56.5 107.2 53.1 109.3 49.3 111.8C48.8 112.1 48.0 112.6 47.5 112.9C41.0 117.0 34.9 124.8 33.9 130.2C33.5 132.2 33.0 134.4 32.6 135.6C32.4 136.0 32.2 137.1 32.0 137.8C31.8 138.6 31.4 139.9 31.1 140.8C30.7 141.6 30.3 142.8 30.0 143.4C28.3 147.7 25.1 151.6 22.2 152.8C21.1 153.2 15.8 153.0 14.8 152.5C9.2 149.5 7.6 144.9 9.6 138.1C9.8 137.4 10.0 136.6 10.0 136.4C10.0 136.3 10.5 135.0 11.1 133.7C11.7 132.4 12.2 131.3 12.2 131.3C12.2 131.2 12.6 130.5 13.1 129.7C13.6 128.9 14.0 128.1 14.0 128.1C14.0 128.0 16.9 124.0 18.0 122.4C20.7 118.9 29.0 110.7 32.4 108.3C35.7 105.9 37.0 104.9 38.1 104.1C38.6 103.7 39.3 103.2 39.6 103.1C40.2 102.8 41.9 101.7 43.8 100.4C44.3 100.0 45.3 99.4 46.0 99.0C46.7 98.6 47.6 98.0 48.1 97.6C48.6 97.3 49.1 97.0 49.2 97.0C49.3 97.0 50.0 96.6 50.7 96.2C53.0 94.8 54.8 93.6 56.1 93.0C56.7 92.7 57.6 92.2 58.0 91.9C58.4 91.6 59.1 91.2 59.6 91.0C60.4 90.6 61.6 89.9 64.8 87.9C65.6 87.4 66.3 87.0 66.4 87.0C66.4 87.0 67.1 86.6 67.9 86.1C68.7 85.6 69.4 85.2 69.4 85.2C69.5 85.2 70.1 84.8 70.8 84.4C71.5 83.9 73.1 82.9 74.2 82.2C78.1 79.7 78.5 79.4 84.6 74.8C89.1 71.3 94.5 66.2 96.0 64.0C96.2 63.7 96.7 63.0 97.1 62.5C97.5 62.0 97.9 61.4 98.0 61.2C98.1 61.0 98.4 60.5 98.7 60.0C99.4 59.0 102.0 53.8 102.0 53.5C102.0 53.3 102.2 52.7 102.4 52.1C104.0 48.0 104.3 45.8 104.0 40.4C103.7 35.9 102.9 34.0 99.9 31.5C98.4 30.2 97.6 29.0 96.6 26.9C95.1 23.4 97.1 16.7 101.0 12.6C103.6 9.8 107.6 8.4 111.4 9.0C115.8 9.6 119.2 14.9 120.0 22.2C120.6 28.8 120.2 39.3 119.2 43.0C118.9 44.0 118.5 45.4 118.3 46.2C117.9 48.1 117.1 50.6 116.6 51.6C116.4 52.1 116.1 52.8 116.0 53.2C115.9 53.7 115.5 54.7 115.0 55.6C114.6 56.4 114.1 57.4 114.0 57.8C113.9 58.1 113.4 59.0 113.0 59.7C112.6 60.5 112.2 61.3 112.1 61.6C111.9 61.9 111.4 62.8 110.9 63.5C110.4 64.3 109.9 65.2 109.7 65.6C106.6 71.3 97.8 80.9 91.7 85.2C90.0 86.4 88.7 87.7 88.4 88.4C87.9 89.6 88.4 97.2 89.4 103.0C89.7 104.9 90.0 106.9 90.1 107.6C90.1 108.2 90.3 109.1 90.4 109.6C90.5 110.0 90.7 110.8 90.8 111.2C90.8 111.6 91.1 112.9 91.3 114.0C91.6 115.1 91.9 116.8 92.0 117.6C92.2 119.0 92.6 121.2 93.3 123.8C93.5 124.5 93.8 125.9 93.9 126.8C94.2 128.5 94.6 130.5 95.3 133.0C95.5 133.6 95.8 134.9 96.0 136.0C96.2 137.1 96.6 138.8 96.9 139.8C97.2 140.9 97.7 142.6 97.9 143.6C98.1 144.6 98.6 146.4 99.1 147.6C99.5 148.8 99.9 150.3 100.1 150.9C100.2 151.5 100.7 152.8 101.1 153.7C101.6 154.6 102.0 155.6 102.1 155.8C102.4 156.9 104.1 158.7 105.3 159.3C106.7 159.9 107.3 160.0 110.8 160.1C114.2 160.2 115.0 160.3 117.6 160.9C118.8 161.1 119.5 161.4 120.5 162.0C121.3 162.5 122.1 163.0 122.4 163.1C123.1 163.4 125.3 165.4 126.5 166.7C129.8 170.5 132.2 176.9 130.8 178.5C130.2 179.1 129.5 179.2 115.4 179.2C98.6 179.2 96.9 179.0 94.2 177.5C94.0 177.3 93.6 177.1 93.3 177.1C90.8 176.3 86.9 171.5 85.9 168.1C85.7 167.4 85.3 165.8 84.9 164.7C84.5 163.1 84.3 162.0 84.1 159.8C83.8 156.6 83.5 154.3 83.3 153.0C83.3 152.5 83.2 150.1 83.2 147.7C83.2 142.5 83.0 139.2 82.5 136.9C82.3 136.0 82.1 134.9 82.1 134.4C81.9 133.0 81.1 131.6 80.0 130.8C77.6 129.0 74.1 130.5 71.9 134.3C71.0 136.0 70.0 137.9 70.0 138.1C70.0 138.2 69.6 139.1 69.2 140.1C68.7 141.1 68.2 142.4 68.0 143.1C67.8 143.7 67.3 145.3 66.9 146.5C66.5 147.7 66.1 149.4 65.9 150.1C65.8 150.9 65.6 151.6 65.5 151.8C65.2 152.4 64.1 156.3 64.0 157.5C63.9 158.2 63.7 159.1 63.6 159.5C62.9 161.6 62.2 164.9 62.0 166.5C61.9 167.5 61.7 168.8 61.5 169.4C60.9 171.6 60.3 174.4 60.0 176.3C59.7 178.1 59.3 179.4 58.2 182.4C57.3 184.7 52.3 188.1 48.9 188.8C42.0 190.2 38.3 190.5 33.7 190.2ZM38.9 92.6C38.8 92.3 39.0 92.1 39.5 91.7C39.9 91.4 40.8 90.6 41.5 89.9C42.2 89.3 43.3 88.3 43.9 87.8C44.5 87.3 45.4 86.6 45.9 86.2C46.9 85.2 51.5 81.6 52.3 81.0C53.3 80.3 60.6 73.8 62.3 72.0C63.1 71.3 66.1 68.5 68.1 66.7C69.1 65.9 70.1 64.7 72.9 61.4C73.3 60.9 73.8 60.2 73.9 59.9C74.0 59.7 74.5 59.0 74.9 58.5C75.3 58.0 75.8 57.3 75.9 57.0C76.0 56.7 76.3 55.7 76.7 54.8C77.7 52.5 77.7 50.0 76.7 48.6C75.9 47.3 76.5 46.8 77.6 47.9C78.1 48.3 78.7 48.8 79.1 49.0C80.6 50.1 83.3 54.4 83.8 56.7C84.0 57.6 84.0 60.9 83.8 61.8C83.0 65.5 78.6 70.7 73.3 74.3C72.9 74.5 71.9 75.2 71.1 75.8C70.2 76.4 69.4 76.9 69.2 76.9C69.1 77.0 68.4 77.4 67.7 77.9C67.0 78.3 66.0 78.9 65.6 79.1C65.1 79.3 64.2 79.8 63.6 80.2C63.0 80.7 62.4 81.0 62.3 81.0C62.2 81.0 61.8 81.2 61.5 81.4C60.9 81.8 59.9 82.3 55.2 84.7C52.7 86.1 48.4 88.4 48.2 88.5C48.1 88.6 47.8 88.8 47.4 88.9C47.0 89.0 46.1 89.5 45.3 90.0C44.6 90.5 43.7 90.9 43.3 91.0C43.0 91.1 42.2 91.5 41.5 92.0C40.1 92.8 39.1 93.1 38.9 92.6Z"/><path fill="#FACB12" d="M32.9 78.7C32.8 78.6 32.9 78.3 33.1 78.0C33.3 77.8 34.1 76.6 34.9 75.4C35.7 74.3 36.8 72.8 37.3 72.3C37.8 71.7 38.7 70.6 39.3 69.7C39.9 68.8 40.9 67.6 41.4 67.1C41.9 66.5 42.7 65.5 43.2 64.8C43.8 64.0 44.6 63.0 45.0 62.6C45.4 62.1 46.2 61.1 46.8 60.4C52.8 53.1 58.2 48.4 62.1 46.8C62.4 46.7 63.5 46.2 64.4 45.8C66.8 44.8 70.3 44.6 72.1 45.5C74.5 46.6 75.9 48.8 75.9 51.2C75.8 53.7 73.7 58.5 72.6 58.5C72.3 58.5 71.9 58.1 71.8 57.7C71.6 57.1 70.2 55.7 69.4 55.4C67.9 54.8 62.3 55.7 61.8 56.5C61.7 56.6 61.2 56.8 60.6 57.0C58.0 57.9 51.8 62.2 46.2 67.1C45.6 67.6 44.0 69.0 42.6 70.2C41.3 71.3 39.6 72.9 38.8 73.6C38.1 74.3 37.2 75.1 36.9 75.3C36.6 75.6 35.6 76.4 34.7 77.3C33.6 78.3 33.0 78.8 32.9 78.7Z"/></svg>
+            <div class="navbar-judul">
+                <strong>Sistem Administrasi</strong>
+                <span class="navbar-sub">SSC Cab. Padangsidimpuan</span>
+            </div>
+            <div id="status" class="status" role="status"><span class="status-tanda" aria-hidden="true"></span><span id="status-teks"></span></div>
+            <span id="display-admin-name" class="navbar-nama"></span>
+            <div id="garis-proses" class="garis-proses" aria-hidden="true"></div>
+        </header>
+
+        <!-- Menu: di samping pada layar lebar, di bawah pada HP. -->
+        <div class="sidebar-latar" id="sidebar-latar" data-klik="tutup-menu" hidden></div>
+        <nav class="sidebar" id="sidebar" aria-label="Menu utama">
+            <div class="nav-list" id="nav-list">
+                <button type="button" class="nav-btn" data-klik="tab" data-tab="dashboard" data-peran="admin cs">
+                    <i class="bi bi-grid-1x2-fill"></i><span class="teks-panjang">Dashboard</span><span class="teks-pendek">Dashboard</span>
+                </button>
+                <button type="button" class="nav-btn" data-klik="tab" data-tab="pembayaran-cetak" data-peran="admin cs">
+                    <i class="bi bi-receipt-cutoff"></i><span class="teks-panjang">Pembayaran &amp; Kuitansi</span><span class="teks-pendek">Pembayaran</span>
+                </button>
+                <button type="button" class="nav-btn" data-klik="tab" data-tab="pengeluaran" data-peran="admin cs">
+                    <i class="bi bi-cart-dash"></i><span class="teks-panjang">Pengeluaran</span><span class="teks-pendek">Pengeluaran</span>
+                </button>
+                <button type="button" class="nav-btn" data-klik="tab" data-tab="hitung-les" data-peran="admin cs">
+                    <i class="bi bi-calculator"></i><span class="teks-panjang">Hitung Les Tutor</span><span class="teks-pendek">Les Tutor</span>
+                </button>
+                <button type="button" class="nav-btn nav-lainnya" id="nav-lainnya" data-klik="lainnya" aria-expanded="false" aria-controls="nav-sisa">
+                    <i class="bi bi-three-dots"></i><span>Lainnya</span>
+                </button>
+                <div class="nav-sisa" id="nav-sisa">
+                <button type="button" class="nav-btn" data-klik="tab" data-tab="presensi" data-peran="admin cs presensi">
+                    <i class="bi bi-person-check"></i><span class="teks-panjang">Rekap Presensi</span><span class="teks-pendek">Presensi</span>
+                </button>
+                <button type="button" class="nav-btn nav-keluar" data-klik="keluar"><i class="bi bi-box-arrow-right"></i><span>Keluar</span></button>
+                </div>
+            </div>
+        </nav>
+
+        <main class="main-area">
+                <div id="loader" class="alert alert-success text-center fw-bold shadow-sm rounded-3" style="display:none;" role="alert">
+                        <span class="spinner-border spinner-border-sm me-2"></span> Memproses data...
+                    </div>
+
+                    <div id="dashboard" class="section active">
+                        <div class="kepala-teks">
+                                <h2 class="section-title"><span class="teks-panjang">Ringkasan Dasbor</span><span class="teks-pendek">Ringkasan</span></h2>
+                                <p class="kepala-sub">Jumlah transaksi, siswa, dan catatan terbaru.</p>
+                                <button type="button" class="btn-muat" data-klik="muat-ulang" title="Ambil data terbaru dari Google Sheets" aria-label="Muat ulang data"><i class="bi bi-arrow-clockwise"></i></button>
+                            </div>
+                        <div class="row g-4 mb-4">
+                            <div class="col-md-3">
+                                <div class="card card-custom p-4 text-center h-100">
+                                    <i class="bi bi-clipboard2-check card-icon"></i>
+                                    <h3 id="stat-tx">0</h3>
+                                    <p class="text-muted mb-0 fw-bold">Total Transaksi Pembayaran</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card card-custom p-4 text-center h-100">
+                                    <i class="bi bi-cart-dash card-icon text-danger"></i>
+                                    <h3 id="stat-pengeluaran">0</h3>
+                                    <p class="text-muted mb-0 fw-bold">Total Transaksi Pengeluaran</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card card-custom p-4 text-center h-100">
+                                    <i class="bi bi-people card-icon"></i>
+                                    <h3 id="stat-siswa">0</h3>
+                                    <p class="text-muted mb-0 fw-bold">Siswa Aktif</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card card-custom p-4 text-center h-100">
+                                    <i class="bi bi-pie-chart card-icon"></i>
+                                    <h3 id="stat-persen">0%</h3>
+                                    <p class="text-muted mb-0 fw-bold">Persentase Lunas</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row g-4 mb-4">
+                            <div class="col-lg-6">
+                                <div class="table-container h-100 mb-0">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <i class="bi bi-clock-history fs-5 me-2" style="color: var(--teal);"></i>
+                                        <h5 class="mb-0" style="color: var(--dark-green); font-weight: 700;">5 Transaksi Pembayaran</h5>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table data-hp="s|k|u" class="table table-hover mb-0">
+                                            <thead>
+                                                <tr><th>Tanggal Transaksi</th><th>No Kuitansi</th><th>Nama Siswa</th></tr>
+                                            </thead>
+                                            <tbody id="table-dashboard-body">
+                                                <tr><td colspan="3" class="text-center py-4 text-muted"><div class="spinner-border spinner-border-sm me-2"></div>Memuat data...</td></tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="table-container h-100 mb-0">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <i class="bi bi-cart-x fs-5 me-2 text-danger"></i>
+                                        <h5 class="mb-0" style="color: var(--dark-green); font-weight: 700;">5 Transaksi Pengeluaran</h5>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table data-hp="s|u|k" class="table table-hover mb-0">
+                                            <thead>
+                                                <tr><th>Tanggal Transaksi</th><th>Nama Pengeluaran</th><th>Harga (Rp)</th></tr>
+                                            </thead>
+                                            <tbody id="table-dashboard-pengeluaran-body">
+                                                <tr><td colspan="3" class="text-center py-4 text-muted"><div class="spinner-border spinner-border-sm me-2"></div>Memuat data...</td></tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="pembayaran-cetak" class="section">
+                      <div class="d-flex justify-content-between align-items-center mb-4">
+                          <div class="kepala-teks">
+                                <h2 class="section-title mb-0"><span class="teks-panjang">Manajemen Pembayaran & Kuitansi</span><span class="teks-pendek">Pembayaran &amp; Kuitansi</span></h2>
+                                <p class="kepala-sub">Pembayaran siswa, sisa tunggakan, dan cetak kuitansi.</p>
+                                <button type="button" class="btn-muat" data-klik="muat-ulang" title="Ambil data terbaru dari Google Sheets" aria-label="Muat ulang data"><i class="bi bi-arrow-clockwise"></i></button>
+                            </div>
+                          <button class="btn btn-primary-custom px-4 py-2 shadow-sm" data-klik="bukaModalPembayaran">
+                            <i class="bi bi-plus-lg me-2"></i> Tambah Pembayaran
+                          </button>
+                        </div>
+
+                        <div class="baris-pil baris-bagian" role="group" aria-label="Bagian menu">
+                            <button type="button" class="tab-bagian" data-klik="bagian" data-buka="riwayat" aria-pressed="true">Kuitansi</button>
+                            <button type="button" class="tab-bagian" data-klik="bagian" data-buka="sisa" aria-pressed="false">Cek Sisa</button>
+                            <button type="button" class="tab-bagian" data-klik="bagian" data-buka="lengkap" aria-pressed="false" data-peran="admin">Data Lengkap</button>
+                            <button type="button" class="tab-bagian" data-klik="bagian" data-buka="permintaan" aria-pressed="false" data-peran="admin">Permintaan Data</button>
+                        </div>
+
+                        <div class="table-container mb-4" data-isi="sisa">
+                          <div class="d-flex align-items-center mb-3">
+                            <i class="bi bi-search fs-5 me-2" style="color: var(--teal);"></i>
+                            <h5 class="mb-0" style="color: var(--dark-green); font-weight: 700;">Cek Sisa Pembayaran Siswa</h5>
+                            </div>
+                            <div class="input-group mb-4">
+                            <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-person"></i></span>
+                            <input type="text" id="input-cari-siswa" class="form-control border-start-0 ps-0" placeholder="Ketik nama siswa lalu tekan cari...">
+                            <button class="btn btn-primary-custom px-4" type="button" data-klik="cariRiwayatSiswa">Cari Data</button>
+                            </div>
+                            <div class="table-responsive mb-3 border rounded">
+                              <table data-hp="u|k" class="table table-hover mb-0">
+                                  <thead><tr><th>Status Bayar</th><th>No Kuitansi</th></tr></thead>
+                                  <tbody id="table-riwayat-body">
+                                    <tr><td colspan="2" class="text-center text-muted py-4">Silakan cari nama siswa terlebih dahulu.</td></tr>
+                                  </tbody>
+                                </table>
+                              </div>
+                          <div id="sisa-pembayaran-info" class="p-3 search-info-box fs-6 fw-bold text-end">
+                            Sisa Pembayaran: -
+                          </div>
+                      </div>
+
+                      <div class="table-container mb-4" data-isi="riwayat">
+                          <div class="d-flex align-items-center mb-3">
+                            <i class="bi bi-clock-history fs-5 me-2" style="color: var(--teal);"></i>
+                            <h5 class="mb-0" style="color: var(--dark-green); font-weight: 700;">Riwayat & Cetak Ulang Kuitansi</h5>
+                          </div>
+                          <div class="row mb-3 align-items-center g-3">
+                            <div class="col-md-auto col-12 d-flex align-items-center">
+                                <label class="me-2 fw-bold text-muted mb-0">Tampilkan:</label>
+                                <select id="batas-tampilan" class="form-select form-select-sm" style="width: 100px;" data-ubah="renderTableCetak">
+                                  <option value="10">10</option>
+                                  <option value="20">20</option>
+                                  <option value="50">50</option>
+                                  <option value="100">100</option>
+                                  <option value="semua">Semua</option>
+                                </select>
+                             </div>
+                            <div class="col-md col-12">
+                                <div class="input-group">
+                                  <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+                                  <input type="text" id="input-cari-cetak" class="form-control border-start-0 ps-0" placeholder="Cari nama siswa pada riwayat..." data-ketik="renderTableCetak">
+                                </div>
+                            </div>
+                          </div>
+                          <div class="table-responsive border rounded">
+                            <table data-hp="s|s|u|k" class="table table-hover mb-0">
+                                <thead><tr><th>Tanggal Transaksi</th><th>No Kuitansi</th><th>Nama Siswa</th><th>Aksi</th></tr></thead>
+                                <tbody id="table-cetak-body">
+                                  <tr><td colspan="4" class="text-center py-4 text-muted"><div class="spinner-border spinner-border-sm me-2"></div>Memuat data riwayat...</td></tr>
+                                </tbody>
+                            </table>
+                          </div>
+                      </div>
+
+                      <div class="table-container mb-4" data-isi="lengkap" data-peran="admin">
+                          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-3 gap-3">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-list-columns-reverse fs-5 me-2" style="color: var(--teal);"></i>
+                                <h5 class="mb-0" style="color: var(--dark-green); font-weight: 700;">Data Pembayaran Lengkap</h5>
+                            </div>
+                            
+                            <div class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center bg-light p-2 rounded-3 gap-2 border">
+                                <div class="d-flex gap-2 flex-grow-1">
+                                    <div>
+                                        <label class="form-label text-muted small fw-bold text-uppercase mb-1" style="font-size: 0.7rem;">Rentang Awal</label>
+                                        <input type="date" id="filter-pembayaran-awal" class="form-control form-control-sm border-0 bg-white shadow-sm fw-bold text-center">
+                                    </div>
+                                    <div>
+                                        <label class="form-label text-muted small fw-bold text-uppercase mb-1" style="font-size: 0.7rem;">Rentang Akhir</label>
+                                        <input type="date" id="filter-pembayaran-akhir" class="form-control form-control-sm border-0 bg-white shadow-sm fw-bold text-center">
+                                    </div>
+                                </div>
+                                <button type="button" class="btn btn-primary-custom btn-sm px-3 py-2 fw-bold shadow-sm text-nowrap mt-4 w-100 w-sm-auto" data-klik="loadPembayaranLengkap">
+                                    <i class="bi bi-arrow-right-circle me-1"></i> Tampilkan
+                                </button>
+                            </div>
+                          </div>
+                          
+                          <div class="table-responsive border rounded">
+                            <table data-hp="s|s|u|k|k|s:Cicilan ke-" class="table table-hover mb-0" id="tabelPembayaranLengkap">
+                                <thead>
+                                  <tr>
+                                      <th>Tanggal Transaksi</th>
+                                      <th>No Kuitansi</th>
+                                      <th class="text-start">Nama Siswa</th>
+                                      <th class="text-end">Nominal Bayar (Rp)</th>
+                                      <th class="text-center">Jenis Transaksi</th>
+                                      <th class="text-center">Cicilan Ke-</th>
+                                  </tr>
+                                </thead>
+                                <tbody id="body-pembayaran-lengkap">
+                                  <tr><td colspan="6" class="text-center py-4 text-muted">Pilih filter periode untuk menampilkan data.</td></tr>
+                                </tbody>
+                                <tfoot id="foot-pembayaran-lengkap" class="table-light fw-bold" style="display:none;">
+                                  <tr>
+                                      <td colspan="3" class="text-end">Jumlah Uang Yang Telah Masuk:</td>
+                                      <td class="text-end text-success" id="total-pembayaran-lengkap">Rp 0</td>
+                                      <td colspan="2"></td>
+                                  </tr>
+                                </tfoot>
+                            </table>
+                          </div>
+                      </div>
+
+                      <div class="table-container mb-4" data-isi="permintaan" data-peran="admin">
+                          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-3 gap-3">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-person-exclamation fs-5 me-2" style="color: var(--teal);"></i>
+                                <h5 class="mb-0" style="color: var(--dark-green); font-weight: 700;">Permintaan Data Pembayaran Siswa</h5>
+                            </div>
+                            
+                            <div class="d-flex flex-row align-items-center bg-light p-2 rounded-3 gap-2 border">
+                                <label class="fw-bold text-muted mb-0 small ms-1">Batas Terbayar Di Bawah (Rp):</label>
+                                <input type="number" id="filter-ambang-pembayaran" class="form-control form-control-sm border-0 bg-white shadow-sm fw-bold text-center" style="width: 160px;" placeholder="Masukkan nominal...">
+                                <button type="button" class="btn btn-primary-custom btn-sm px-3 py-2 fw-bold shadow-sm text-nowrap" data-klik="loadPermintaanDataPembayaran">
+                                    <i class="bi bi-funnel me-1"></i> Saring
+                                </button>
+                            </div>
+                          </div>
+                          
+                          <div class="table-responsive border rounded">
+                            <table data-hp="-|u|s:Terbayar|k:Sisa" id="tabelPermintaanPembayaran" class="table table-hover mb-0">
+                                <thead>
+                                  <tr>
+                                      <th width="10%">No</th>
+                                      <th class="text-start">Nama Siswa</th>
+                                      <th class="text-end">Terbayar (Rp)</th>
+                                      <th class="text-end">Sisa (Rp)</th>
+                                  </tr>
+                                </thead>
+                                <tbody id="body-permintaan-pembayaran">
+                                  <tr><td colspan="4" class="text-center py-4 text-muted">Masukkan jumlah tertentu di atas untuk memfilter data pembayaran siswa.</td></tr>
+                                </tbody>
+                            </table>
+                          </div>
+                          <div class="justify-content-end mt-3" id="btn-export-permintaan" style="display:none;">
+                            <button type="button" class="btn btn-success px-4 py-2 shadow-sm fw-bold" data-klik="eksporPermintaanKeExcel">
+                                <i class="bi bi-file-earmark-excel me-2"></i> Ekspor ke Excel
+                            </button>
+                          </div>
+                      </div>
+
+                    </div>
+
+                    <div id="pengeluaran" class="section">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="kepala-teks">
+                                <h2 class="section-title mb-0"><span class="teks-panjang">Manajemen Pengeluaran</span><span class="teks-pendek">Pengeluaran</span></h2>
+                                <p class="kepala-sub">Pengeluaran tiap lokasi dan neraca.</p>
+                                <button type="button" class="btn-muat" data-klik="muat-ulang" title="Ambil data terbaru dari Google Sheets" aria-label="Muat ulang data"><i class="bi bi-arrow-clockwise"></i></button>
+                            </div>
+                            <button class="btn btn-primary-custom px-4 py-2 shadow-sm" data-klik="bukaModalPengeluaran">
+                                <i class="bi bi-plus-lg me-2"></i> Tambahkan Pengeluaran
+                            </button>
+                        </div>
+
+                        <div class="baris-pil baris-bagian" role="group" aria-label="Bagian menu">
+                            <button type="button" class="tab-bagian" data-klik="bagian" data-buka="data" aria-pressed="true">Data Pengeluaran</button>
+                            <button type="button" class="tab-bagian" data-klik="bagian" data-buka="neraca" aria-pressed="false" data-peran="admin">Neraca</button>
+                        </div>
+
+                        <div class="table-container mb-4" data-isi="data">
+                            <div id="pil-lokasi-pengeluaran" class="baris-pil mb-3" role="group" aria-label="Lokasi pengeluaran"></div>
+                            <div class="row g-2 mb-3 align-items-center">
+                                <div class="col-12 col-md-auto d-flex align-items-center">
+                                    <label class="me-2 fw-bold text-muted mb-0" style="min-width: 78px;">Tampilkan:</label>
+                                    <select id="batas-pengeluaran" class="form-select form-select-sm flex-grow-1" data-ubah="renderTablePengeluaran">
+                                        <option value="10">10</option>
+                                        <option value="20">20</option>
+                                        <option value="30">30</option>
+                                        <option value="50">50</option>
+                                        <option value="semua">Semua</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="table-responsive border rounded">
+                                <table data-hp="-|s|u|s|k|k" class="table table-hover mb-0" id="tabelPengeluaran">
+                                    <thead><tr><th>No</th><th>Tanggal Transaksi</th><th>Nama Pengeluaran</th><th>Lokasi</th><th>Harga (Rp)</th><th>Aksi</th></tr></thead>
+                                    <tbody id="table-pengeluaran-body">
+                                        <tr><td colspan="6" class="text-center py-4 text-muted">Memuat data pengeluaran...</td></tr>
+                                    </tbody>
+                                    <tfoot id="foot-pengeluaran" class="table-light fw-bold" style="display:none;">
+                                        <tr>
+                                            <td colspan="4" class="text-end"><span id="label-total-pengeluaran">Jumlah Uang Keluar:</span></td>
+                                            <td class="text-end text-danger" id="total-pengeluaran">Rp 0</td>
+                                            <td></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
+
+                      <div id="neraca-container" data-peran="admin" class="table-container mb-4" data-isi="neraca">
+                        <!-- Judul di atas, baris filter (Lokasi & Rentang) di bawahnya -->
+                        <div class="d-flex flex-column align-items-start mb-3 gap-3">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-calculator fs-5 me-2" style="color: var(--teal);"></i>
+                                <h5 class="mb-0" style="color: var(--dark-green); font-weight: 700;">Neraca Pemasukan & Pengeluaran</h5>
+                            </div>
+                            
+                            <!-- Desktop: 1 baris (4 kolom). Mobile: berurutan ke bawah. Memakai grid Bootstrap, style.html tidak perlu diubah. -->
+                            <div class="row g-2 align-items-end bg-light p-2 rounded-3 border w-100 mx-0">
+                                <div class="col-12 col-md-3">
+                                    <label class="form-label text-muted small fw-bold text-uppercase mb-1" style="font-size: 0.7rem;">Lokasi</label>
+                                    <select id="filter-neraca-lokasi" class="form-select form-select-sm border-0 bg-white shadow-sm fw-bold" data-ubah="loadNeraca">
+                                        <option value="Padangsidimpuan" selected>Padangsidimpuan</option>
+                                        <option value="Sipirok">Sipirok</option>
+                                        <option value="Panyabungan">Panyabungan</option>
+                                        <option value="Lain-lain">Lain-lain</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-md-3">
+                                    <label class="form-label text-muted small fw-bold text-uppercase mb-1" style="font-size: 0.7rem;">Rentang Awal</label>
+                                    <input type="date" id="filter-neraca-awal" class="form-control form-control-sm border-0 bg-white shadow-sm fw-bold text-center">
+                                </div>
+                                <div class="col-12 col-md-3">
+                                    <label class="form-label text-muted small fw-bold text-uppercase mb-1" style="font-size: 0.7rem;">Rentang Akhir</label>
+                                    <input type="date" id="filter-neraca-akhir" class="form-control form-control-sm border-0 bg-white shadow-sm fw-bold text-center">
+                                </div>
+                                <div class="col-12 col-md-3">
+                                    <button type="button" class="btn btn-primary-custom btn-sm py-2 fw-bold shadow-sm text-nowrap w-100" data-klik="tampilkan-neraca">
+                                        <i class="bi bi-arrow-right-circle me-1"></i> Tampilkan
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive border rounded">
+                              <table data-hp="-|s|u|k:Masuk|k:Keluar" id="tabelNeraca" class="table table-hover mb-0">
+                                <thead id="head-neraca">
+                                    <tr>
+                                        <th width="5%">No</th>
+                                        <th width="15%">Tanggal Transaksi</th>
+                                        <th width="40%" class="text-start">Nama Transaksi</th>
+                                        <th width="20%" class="text-end">Pemasukan (Rp)</th>
+                                        <th width="20%" class="text-end">Pengeluaran (Rp)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="body-neraca">
+                                    <tr><td colspan="5" class="text-center py-4 text-muted">Silakan pilih filter periode lalu klik "Tampilkan".</td></tr>
+                                </tbody>
+                                <tfoot id="foot-neraca" class="table-light fw-bold"></tfoot>
+                              </table>
+                            </div>
+                            <div class="justify-content-end mt-3" id="btn-export-neraca" style="display:none;">
+                            <button type="button" class="btn btn-success px-4 py-2 shadow-sm fw-bold" data-klik="eksporNeracaKeExcel">
+                                <i class="bi bi-file-earmark-excel me-2"></i> Ekspor Neraca
+                            </button>
+                          </div>
+                        </div>
+                    </div>
+
+                    <div id="hitung-les" class="section">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="kepala-teks">
+                                <h2 class="section-title mb-0"><span class="teks-panjang">Data Hitung Les Tutor</span><span class="teks-pendek">Hitung Les Tutor</span></h2>
+                                <p class="kepala-sub">Jadwal les, sesi diskusi, dan jumlah mengajar tutor.</p>
+                                <button type="button" class="btn-muat" data-klik="muat-ulang" title="Ambil data terbaru dari Google Sheets" aria-label="Muat ulang data"><i class="bi bi-arrow-clockwise"></i></button>
+                            </div>
+                            <button class="btn btn-primary-custom px-4 py-2 shadow-sm" data-klik="bukaModalLes">
+                                <i class="bi bi-plus-lg me-2"></i> Tambah Data Les
+                            </button>
+                        </div>
+
+                        <div class="baris-pil baris-bagian" role="group" aria-label="Bagian menu">
+                            <button type="button" class="tab-bagian" data-klik="bagian" data-buka="reguler" aria-pressed="true">Les Reguler</button>
+                            <button type="button" class="tab-bagian" data-klik="bagian" data-buka="diskusi" aria-pressed="false">Sesi Diskusi</button>
+                            <button type="button" class="tab-bagian" data-klik="bagian" data-buka="rekap" aria-pressed="false">Rekap Mengajar</button>
+                        </div>
+
+                        <div class="table-container">
+                            <div class="d-flex align-items-center mb-3" data-isi="reguler diskusi">
+                                <label class="me-2 fw-bold text-muted mb-0">Tampilkan:</label>
+                                <select id="batas-les" class="form-select form-select-sm" style="width: 80px;" data-ubah="renderTableLes">
+                                    <option value="10">10</option>
+                                    <option value="20">20</option>
+                                    <option value="30">30</option>
+                                    <option value="50">50</option>
+                                    <option value="semua">Semua</option>
+                                </select>
+                            </div>
+                            <div data-isi="reguler"><div class="d-flex align-items-center mt-4 mb-2">
+                                <h5 class="mb-0 fw-bold" style="color: var(--teal);">1. Data Jadwal Les Reguler</h5>
+                            </div>
+                            <div class="table-responsive border rounded mb-4">
+                                <table data-hp="-|s|u|k|s|s" class="table table-hover mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>Tanggal</th>
+                                            <th>Nama Grup</th>
+                                            <th>Lokasi</th> 
+                                            <th>Waktu Belajar</th>
+                                            <th>Nama Pengajar</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="table-les-body">
+                                        <tr><td colspan="6" class="text-center py-4 text-muted">Memuat data les...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            </div>
+<div data-isi="diskusi"><div class="d-flex align-items-center mb-2">
+                                <h5 class="mb-0 fw-bold" style="color: var(--teal);">2. Data Sesi Diskusi</h5>
+                            </div>
+                            <div class="table-responsive border rounded mb-4">
+                                <table data-hp="-|s|u|k" class="table table-hover mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>Tanggal</th>
+                                            <th>Nama Siswa</th> 
+                                            <th>Nama Pengajar</th> 
+                                        </tr>
+                                    </thead>
+                                    <tbody id="table-diskusi-body">
+                                        <tr><td colspan="4" class="text-center py-4 text-muted">Memuat data diskusi...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            </div>
+<div data-isi="rekap"><div class="mt-4 mb-2">
+                                <h5 class="fw-bold mb-0" style="color: var(--teal);">3. Rekapitulasi Total Mengajar</h5>
+                                
+                                <!-- Bagian Filter Tanggal & Tombol Tampilkan -->
+                                <div class="row justify-content-end align-items-end g-2 mb-3 mt-1">
+                                    <div class="col-12 col-md-3">
+                                        <label class="form-label text-muted small fw-bold text-uppercase mb-1" style="font-size: 0.75rem;">Rentang Awal</label>
+                                        <input type="date" id="filter-rekap-awal" class="form-control border-0 shadow-sm">
+                                    </div>
+                                    <div class="col-12 col-md-3">
+                                        <label class="form-label text-muted small fw-bold text-uppercase mb-1" style="font-size: 0.75rem;">Rentang Akhir</label>
+                                        <input type="date" id="filter-rekap-akhir" class="form-control border-0 shadow-sm">
+                                    </div>
+                                    <div class="col-12 col-md-auto">
+                                        <button class="btn btn-primary-custom px-4 py-2 w-100 shadow-sm fw-bold" data-klik="renderRekapTutor">
+                                            <i class="bi bi-search me-1"></i> Tampilkan Data
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Container Tabel Rekapitulasi -->
+                            <div class="table-responsive border rounded">
+                                <table id="tabelRekapTutor" class="table table-bordered table-hover mb-0">
+                                    <thead class="table-light text-muted small text-uppercase">
+                                        <!-- Header akan dibuat dinamis melalui JavaScript -->
+                                    </thead>
+                                    <tbody id="table-rekap-tutor-body">
+                                        <tr><td colspan="10" class="text-center py-4 text-muted">Silakan pilih rentang tanggal dan klik "Tampilkan Data".</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="d-flex justify-content-end mt-3 mb-4">
+                                <button type="button" class="btn btn-success px-4 py-2 shadow-sm fw-bold" data-klik="eksporTotalMengajarKeExcel">
+                                    <i class="bi bi-file-earmark-excel me-2"></i> Ekspor Excel
+                                </button>
+                            </div></div>  
+
+                        </div>
+                    </div>
+
+                    <div id="presensi" class="section">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="kepala-teks">
+                                <h2 class="section-title mb-0"><span class="teks-panjang">Rekap Presensi Siswa</span><span class="teks-pendek">Rekap Presensi</span></h2>
+                                <p class="kepala-sub">Kehadiran harian dan rekap tiap grup.</p>
+                                <button type="button" class="btn-muat" data-klik="muat-ulang" title="Ambil data terbaru dari Google Sheets" aria-label="Muat ulang data"><i class="bi bi-arrow-clockwise"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="table-container mb-4">
+                            <div class="row g-3 align-items-end">
+                                <div class="col-md-8">
+                                    <label class="form-label text-muted small fw-bold">Grup / Kelas</label>
+                                    <select id="presensi-grup" class="form-select border-0 bg-light shadow-none" data-ubah="loadDataPresensi">
+                                        <option value="" disabled selected>Pilih Grup / Kelas...</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <button class="btn btn-primary-custom w-100 py-2 shadow-sm" data-klik="loadDataPresensi">
+                                        <i class="bi bi-search me-2"></i> Tampilkan Data Siswa
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="presensi-tabel-container" style="display: none;">
+                            <div class="baris-pil baris-bagian" role="group" aria-label="Bagian menu">
+                            <button type="button" class="tab-bagian" data-klik="bagian" data-buka="harian" aria-pressed="true">Kehadiran Harian</button>
+                            <button type="button" class="tab-bagian" data-klik="bagian" data-buka="rekap" aria-pressed="false">Rekapitulasi</button>
+                        </div>
+
+                        <div class="table-container mb-4" data-isi="harian">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div class="d-flex align-items-center">
+                                        <i class="bi bi-calendar-check fs-5 me-2" style="color: var(--teal);"></i>
+                                        <h5 class="mb-0" style="color: var(--dark-green); font-weight: 700;">Kehadiran Harian</h5>
+                                    </div>
+                                    <div class="d-flex align-items-center bg-light px-3 py-1 rounded-3">
+                                        <label class="me-2 fw-bold text-muted mb-0 small">Tanggal Presensi:</label>
+                                        <input type="date" id="presensi-tanggal" data-ubah="loadDataPresensi" class="form-control border-0 bg-transparent shadow-none form-control-sm text-center fw-bold">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                  <label class="form-label">Pilih Sesi (Les)</label>
+                                  <select id="presensi-sesi" class="form-select" data-ubah="loadDataPresensi">
+                                      <option value="" disabled selected>Pilih Sesi...</option>
+                                      <option value="Les 1">Les 1</option>
+                                      <option value="Les 2">Les 2</option>
+                                      <option value="Les 3">Les 3</option>
+                                  </select>
+                              </div>
+                                <div class="table-responsive border rounded">
+                                    <table data-hp="-|u|-|-|k|s" class="table table-hover mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th width="5%">No</th>
+                                                <th width="35%">Nama Siswa</th>
+                                                <th width="20%">Nama Grup</th>
+                                                <th width="20%" class="text-center">Les Ke-</th>
+                                                <th width="20%" class="text-center">Status Hadir</th>
+                                                <th width="20%" class="text-center">Status Simpan</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="table-presensi-harian-body">
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="text-end border-top pt-3 mt-3">
+                                    <button class="btn btn-primary-custom px-4 py-2 shadow-sm" id="btn-simpan-presensi" data-klik="simpanKehadiranHarian">
+                                        <i class="bi bi-save me-2"></i> Simpan Kehadiran
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="table-container" data-isi="rekap">
+                              <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                                  <div class="d-flex align-items-center">
+                                      <i class="bi bi-bar-chart fs-5 me-2" style="color: var(--teal);"></i>
+                                      <h5 class="mb-0" style="color: var(--dark-green); font-weight: 700;">Rekapitulasi Kehadiran Keseluruhan</h5>
+                                  </div>
+                                  
+                                  <!-- RENTANG TANGGAL AWAL, AKHIR & TOMBOL TAMPILKAN -->
+                                  <div class="filter-rekap d-flex align-items-center gap-2 flex-wrap">
+                                      <div class="d-flex align-items-center">
+                                          <label for="rekap-tgl-awal" class="me-1 fw-bold text-muted mb-0 small">Awal:</label>
+                                          <input type="date" id="rekap-tgl-awal" class="form-control form-control-sm" style="width: 140px;">
+                                      </div>
+                                      <div class="d-flex align-items-center">
+                                          <label for="rekap-tgl-akhir" class="me-1 fw-bold text-muted mb-0 small">Akhir:</label>
+                                          <input type="date" id="rekap-tgl-akhir" class="form-control form-control-sm" style="width: 140px;">
+                                      </div>
+                                      <button type="button" class="btn btn-sm btn-primary" data-klik="loadRekapDataOnly">
+                                          <i class="bi bi-search me-1"></i> Tampilkan
+                                      </button>
+                                  </div>
+                              </div>
+
+                              <div class="table-responsive border rounded mb-4">
+                                  <table data-hp="-|u|-|s:Pertemuan|s:Hadir|k" id="tabelRekapKehadiran" class="table table-hover mb-0">
+                                      <thead>
+                                          <tr>
+                                              <th>No</th>
+                                              <th>Nama Siswa</th>
+                                              <th>Nama Grup</th>
+                                              <th class="text-center">Jumlah Pertemuan</th>
+                                              <th class="text-center">Jumlah Hadir</th>
+                                              <th class="text-center">Persentase</th>
+                                          </tr>
+                                      </thead>
+                                      <tbody id="table-presensi-rekap-body">
+                                      </tbody>
+                                  </table>
+                              </div>
+
+                              <div class="text-end border-top pt-3">
+                                  <button type="button" class="btn btn-success" data-klik="eksporTabelKeExcel">
+                                      <i class="bi bi-file-earmark-excel me-1"></i> Ekspor Excel Rekap
+                                  </button>
+                              </div>
+                          </div>
+                        </div>
+                    </div>
+        </main>
+
+        <footer class="footer-custom text-center">
+            <div class="container">
+                <small>&copy; 2026 Administrasi Sony Sugema College (SSC) Cabang Padangsidimpuan. All Rights Reserved.</small>
+            </div>
+        </footer>
     </div>
+
+    <div class="modal fade" id="modalPembayaran" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content" style="border-radius: 16px; border: none; box-shadow: 0 15px 35px rgba(0,0,0,0.2);">
+                <div class="modal-header" style="background-color: var(--teal); color: white; border-top-left-radius: 16px; border-top-right-radius: 16px;">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-wallet2 me-2"></i> Formulir Pembayaran</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4 bg-light">
+                    <form id="form-pembayaran" class="row g-4" data-kirim="handleFormSubmit">
+                        <input type="hidden" id="isBaru" name="isBaru" value="true">
+                        <input type="hidden" id="biayaBimbinganLama" name="biayaBimbinganLama" value="0">
+                        <input type="hidden" id="sisaSebelumnya" name="sisaSebelumnya" value="0">
+
+                        <div class="col-md-6"><label class="form-label">Tanggal Transaksi</label><input type="date" class="form-control" name="tanggal" id="tanggal" required></div>
+                        <div class="col-md-6"><label class="form-label">Nama Siswa</label><input type="text" class="form-control" name="namaSiswa" id="namaSiswa" data-ubah="cekSiswa" autocomplete="off" placeholder="Masukkan nama lengkap siswa" required><small id="status-siswa" class="form-text mt-1 fw-bold" style="color: var(--teal);"></small></div>
+                        <div class="col-md-6">
+                            <label class="form-label">Kelas</label>
+                            <select class="form-select" name="kelas" id="kelas" required>
+                                <option value="" disabled selected>-- Pilih Kelas --</option>
+                                <option value="7">7</option><option value="8">8</option><option value="9">9</option>
+                                <option value="10">10</option><option value="11">11</option><option value="12">12</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Program Bimbingan</label>
+                            <select class="form-select" name="program" id="program" required>
+                                <option value="" disabled selected>-- Pilih Program Bimbingan --</option>
+                                <option value="Reguler SMP">Reguler SMP</option>
+                                <option value="Reguler SMA">Reguler SMA</option>
+                                <option value="Reguler PTN">Reguler PTN</option>
+                                <option value="Reguler PTK">Reguler PTK</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6" id="grup-biaya"><label class="form-label">Biaya Bimbingan Total (Rp)</label><input type="number" class="form-control" name="biayaBimbingan" id="biayaBimbingan" placeholder="0"></div>
+                        <div class="col-md-6">
+                            <label class="form-label">Jenis Pembayaran</label>
+                            <select class="form-select" name="jenisPembayaran" id="jenisPembayaran" data-ubah="toggleCicilan" required>
+                                 <option value="Lunas">Lunas</option><option value="Cicilan">Cicilan</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6" id="grup-cicilan" style="display:none;"><label class="form-label">Urutan Cicilan Ke-</label><input type="number" class="form-control" name="cicilanKe" id="cicilanKe" value="1" readonly style="background-color: var(--cream);"></div>
+                        <div class="col-md-6"><label class="form-label">Nominal Bayar (Rp)</label><input type="number" class="form-control" name="nominalBayar" data-ketik="bersihkanCatatanNominal" id="nominalBayar" placeholder="0" min="1" required><small id="catatan-nominal" class="form-text mt-1 fw-bold catatan-nominal" role="alert"></small></div>
+                        <div class="col-md-12"><label class="form-label">Penerima Pembayaran</label><input type="text" class="form-control" name="penerima" id="penerima" readonly required></div>
+                        
+                        <div class="col-12 pesan-form" role="alert" hidden></div>
+                        <div class="col-12 mt-4 pt-3 border-top d-flex justify-content-end gap-2">
+                            <button type="button" class="btn btn-secondary-custom px-4 py-2" data-bs-dismiss="modal">Batal</button>
+                            <button type="button" class="btn btn-secondary-custom px-4 py-2" data-klik="resetAll"><i class="bi bi-arrow-counterclockwise me-2"></i> Reset</button>
+                            <button type="submit" class="btn btn-primary-custom px-4 py-2" data-asli="Rekam"><i class="bi bi-save me-2"></i> Rekam & Cetak</button>
+                        </div>
+                    </form>
+                 </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="pemberitahuanModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="background-color: var(--cream); border: 3px solid var(--teal); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.25);">
+                <div class="modal-header" style="background-color: var(--dark-green); border-bottom: 2px solid var(--beige); color: white;">
+                    <h5 class="modal-title fw-bold" id="pemberitahuanJudul"><i class="bi bi-info-circle-fill me-2"></i> Sistem Informasi</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center py-4 px-3" id="pemberitahuanPesan" style="color: var(--text-dark); font-size: 15px; font-weight: 500;"></div>
+                <div class="modal-footer justify-content-center gap-2" style="border-top: none;">
+                    <a id="btnModalCetak" href="#" target="_blank" class="btn btn-success px-4 py-2 shadow-sm fw-bold text-white" style="display: none; background-color: #198754; border: none;"><i class="bi bi-printer-fill me-2"></i> Buka Dokumen</a>
+                    <button type="button" class="btn btn-primary-custom px-4 py-2 shadow-sm" data-bs-dismiss="modal">Dimengerti</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalPengeluaran" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius: 16px; border: none; box-shadow: 0 15px 35px rgba(0,0,0,0.2);">
+                <div class="modal-header" style="background-color: var(--teal); color: white; border-top-left-radius: 16px; border-top-right-radius: 16px;">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-cart-plus me-2"></i> <span id="judul-form-pengeluaran">Tambah Pengeluaran</span></h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="form-pengeluaran" data-kirim="handlePengeluaranSubmit">
+                    <div class="modal-body p-4 bg-light">
+                      <input type="hidden" id="editRowIndexPengeluaran">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-muted small text-uppercase">Tanggal Transaksi</label>
+                            <input type="date" class="form-control form-control-lg border-0 shadow-sm" id="inputTglPengeluaran" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-muted small text-uppercase">Nama Pengeluaran</label>
+                            <input type="text" class="form-control form-control-lg border-0 shadow-sm" id="inputNamaPengeluaran" placeholder="Contoh: Pembelian Alat Tulis" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-muted small text-uppercase">Lokasi Pengeluaran</label>
+                            <select class="form-select form-select-lg border-0 shadow-sm" id="inputLokasiPengeluaran" data-ubah="ubahLokasiPengeluaran" required>
+                                <option value="" disabled selected>-- Pilih Lokasi --</option>
+                                <option value="Padangsidimpuan">Padangsidimpuan</option>
+                                <option value="Sipirok">Sipirok</option>
+                                <option value="Panyabungan">Panyabungan</option>
+                                <option value="Lain-lain">Lain-lain</option>
+                            </select>
+                            <input type="text" class="form-control form-control-lg border-0 shadow-sm mt-2 d-none" id="inputLokasiLain" placeholder="Tulis nama lokasi lainnya...">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-muted small text-uppercase">Harga</label>
+                            <div class="input-group input-group-lg shadow-sm">
+                                <span class="input-group-text bg-white border-0 text-muted">Rp</span>
+                                <input type="number" class="form-control border-0 ps-0" id="inputHargaPengeluaran" placeholder="0" min="1" required>
+                            </div>
+                        </div>
+                         <div class="pesan-form" role="alert" hidden></div>
+                    </div>
+                    <div class="modal-footer justify-content-end bg-white border-top-0" style="border-bottom-left-radius: 16px; border-bottom-right-radius: 16px;">
+                        <button type="button" class="btn btn-secondary-custom px-4 py-2" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary-custom px-4 py-2"><i class="bi bi-save me-2"></i> Simpan Data</button>
+                    </div>
+               </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalLes" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius: 16px; border: none; box-shadow: 0 15px 35px rgba(0,0,0,0.25);">
+                <div class="modal-header" style="background-color: var(--teal); color: white; border-top-left-radius: 16px; border-top-right-radius: 16px;">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-journal-plus me-2"></i> Tambah Data Les Tutor</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="form-les" data-kirim="handleLesSubmit">
+                    <div class="modal-body p-4 bg-light">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-muted small text-uppercase">Jenis Kegiatan</label>
+                            <select class="form-select border-0 shadow-sm" id="lesJenis" required>
+                                <option value="Les">Sesi Les (Reguler)</option>
+                                <option value="Diskusi">Sesi Diskusi</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-muted small text-uppercase">Tanggal</label>
+                            <input type="date" class="form-control border-0 shadow-sm" id="lesTanggal" required>
+                        </div>
+                        <div class="mb-3">
+                            <label id="labelLesGrup" class="form-label fw-bold text-muted small text-uppercase">Nama Grup</label>
+                            <select class="form-select border-0 shadow-sm" id="lesGrup" required>
+                                <option value="" disabled selected>Memuat data...</option>
+                            </select>
+                            <input type="text" class="form-control border-0 shadow-sm d-none" id="lesSiswaDiskusi" placeholder="Ketik nama siswa...">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-muted small text-uppercase">Waktu Belajar</label>
+                            <select class="form-select border-0 shadow-sm" id="lesWaktu" required>
+                                <option value="" disabled selected>Memuat data...</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-muted small text-uppercase">Nama Pengajar</label>
+                            <select class="form-select border-0 shadow-sm" id="lesPengajar" required>
+                                <option value="" disabled selected>Memuat data...</option>
+                            </select>
+                        </div>
+                        <div class="pesan-form" role="alert" hidden></div>
+                    </div>
+                    <div class="modal-footer justify-content-end bg-white border-top-0" style="border-bottom-left-radius: 16px; border-bottom-right-radius: 16px;">
+                        <button type="button" class="btn btn-secondary-custom px-4 py-2" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" id="btnSimpanLes" class="btn btn-primary-custom px-4 py-2"><i class="bi bi-save me-2"></i> Simpan Data</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="bootstrap.bundle.min.js"></script>
+    <script src="config.js?v=2026.12.30-3"></script>
+    <script src="app.js?v=2026.12.30-3"></script>
+    <script src="xlsx.full.min.js" async></script>
 </body>
 </html>
