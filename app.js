@@ -2,7 +2,8 @@
  * Sistem Administrasi SSC Cab. Padangsidimpuan
  * Halaman ini berjalan langsung dari GitHub Pages. Data diambil dari Google Apps Script lewat alamat di config.js.
  */
-const VERSI = '2026.12.30-3';
+const VERSI = '2026.12.30-4';
+const VERSI_SERVER = '2026.12.30-3'; // versi Code.gs yang cocok dengan halaman ini
 const $id = id => document.getElementById(id);
 
 /** Amankan teks dari spreadsheet sebelum dimasukkan ke HTML. */
@@ -208,7 +209,7 @@ async function periksaServer() {
     if (!POLA_API.test(API_URL)) { tampil('Alamat server belum diisi', 'Tempelkan URL aplikasi web Apps Script yang berakhiran /exec di berkas config.js pada repositori GitHub.'); return; }
     try {
         const info = await kirim({ method: 'GET' }, 60000);
-        if (info.versi !== VERSI) tampil('Versi server berbeda', `Server memakai versi ${info.versi || 'lama'}, sedangkan halaman ini versi ${VERSI}. Perbarui bagian yang lebih lama.`);
+        if (info.versi !== VERSI_SERVER) tampil('Versi server berbeda', `Server memakai versi ${info.versi || 'lama'}, sedangkan halaman ini membutuhkan versi ${VERSI_SERVER}. Perbarui bagian yang lebih lama.`);
     } catch (err) {
         tampil('Server tidak terhubung', await cariPenyebab());
     }
@@ -252,30 +253,48 @@ function switchTab(tabId) {
     muatTab(tabId);
 }
 
-// ==========================================
-// TABEL MENJADI DAFTAR DI HP
-// ==========================================
 /*
- * Atribut data-hp pada <table> menentukan letak tiap kolom di layar kecil, dipisah tanda |:
- * "-" disembunyikan, "u" judul, "s" keterangan, "k" di sisi kanan, "a" tombol selebar baris.
- * Teks setelah titik dua ditulis di depan isinya, misalnya "s:Cicilan ke-".
+ * Tabel di HP bentuknya sama dengan di laptop. Bila lebih lebar dari layar, tabel digeser ke samping:
+ * kolom nama tetap terlihat, dan tepi kanan memudar selama masih ada kolom berikutnya.
  */
-function aturKolomHp(tabel) {
-    const letak = (tabel.dataset.hp || '').split('|');
-    tabel.querySelectorAll('tbody tr').forEach(tr => {
-        if (tr.cells.length !== letak.length) { tr.classList.add('hp-penuh'); return; }
-        [...tr.cells].forEach((td, i) => {
-            const [jenis, awalan] = letak[i].split(':');
-            td.classList.add('hp-' + (jenis === '-' ? 'sembunyi' : jenis));
-            if (awalan) td.dataset.awalan = awalan + (awalan.endsWith('-') ? '' : ' ');
-        });
+function aturTabel(tabel) {
+    const utama = Number(tabel.dataset.utama);
+    if (tabel.tHead) [...tabel.tHead.rows].slice(0, 1).forEach(tr => tr.cells[utama] && tr.cells[utama].classList.add('kolom-utama'));
+    [...tabel.tBodies[0].rows].forEach(tr => {
+        if (tr.cells.length > 1) return tr.cells[utama].classList.add('kolom-utama');
+        // Baris pesan, misalnya "Belum ada data": isinya ditahan di tengah layar walau tabelnya lebar.
+        const td = tr.cells[0];
+        if (!td || td.querySelector('.pesan-tabel')) return;
+        const pesan = document.createElement('div');
+        pesan.className = 'pesan-tabel';
+        pesan.append(...td.childNodes);
+        td.append(pesan);
+    });
+    aturGeser(tabel);
+}
+
+function aturGeser(tabel) {
+    const bungkus = tabel.parentElement;
+    bungkus.classList.toggle('masih-ada', bungkus.scrollLeft + bungkus.clientWidth < bungkus.scrollWidth - 4);
+    bungkus.style.setProperty('--lebar-tabel', bungkus.clientWidth + 'px');
+    // Jumlah di kaki tabel menempel di tepi kanan, jadi keterangannya hanya boleh selebar sisa ruangnya.
+    if (tabel.tFoot) [...tabel.tFoot.rows].forEach(tr => {
+        const nilai = [...tr.querySelectorAll('.nilai-total')];
+        const label = tr.querySelector('.label-total');
+        if (nilai.length > 1) bungkus.style.setProperty('--kolom-akhir', nilai[nilai.length - 1].offsetWidth + 'px');
+        const sisa = bungkus.clientWidth - nilai.reduce((n, td) => n + td.offsetWidth, 0) - 14;
+        tr.classList.toggle('sempit', nilai.length > 1 && sisa < 80);
+        if (label) label.style.maxWidth = Math.max(sisa, nilai.length > 1 ? 80 : 44) + 'px';
     });
 }
 
-function pantauTabelHp() {
-    document.querySelectorAll('table[data-hp]').forEach(tabel => {
-        aturKolomHp(tabel);
-        new MutationObserver(() => aturKolomHp(tabel)).observe(tabel.tBodies[0], { childList: true });
+function pantauTabel() {
+    document.querySelectorAll('table[data-utama]').forEach(tabel => {
+        aturTabel(tabel);
+        new MutationObserver(() => aturTabel(tabel)).observe(tabel, { childList: true, subtree: true });
+        new ResizeObserver(() => aturGeser(tabel)).observe(tabel);
+        new ResizeObserver(() => aturGeser(tabel)).observe(tabel.parentElement);
+        tabel.parentElement.addEventListener('scroll', () => aturGeser(tabel), { passive: true });
     });
 }
 
@@ -771,7 +790,6 @@ function renderNeraca() {
         </tr>`;
     }
     const jmlKolom = denganPemasukan ? 5 : 4;
-    document.getElementById('tabelNeraca').dataset.hp = denganPemasukan ? '-|s|u|k:Masuk|k:Keluar' : '-|s|u|k';
 
     let allData = [];
 
@@ -840,8 +858,8 @@ function renderNeraca() {
                 <td>${no++}</td>
                 <td>${esc(d.tanggal)}</td>
                 <td class="text-start">${esc(d.nama)}</td>
-                ${denganPemasukan ? `<td class="text-end text-success${d.pemasukan ? '' : ' nol'}">Rp ${Number(d.pemasukan).toLocaleString('id-ID')}</td>` : ''}
-                <td class="text-end text-danger${d.pengeluaran ? '' : ' nol'}">Rp ${Number(d.pengeluaran).toLocaleString('id-ID')}</td>
+                ${denganPemasukan ? `<td class="text-end text-success">Rp ${Number(d.pemasukan).toLocaleString('id-ID')}</td>` : ''}
+                <td class="text-end text-danger">Rp ${Number(d.pengeluaran).toLocaleString('id-ID')}</td>
             </tr>`;
             totalPemasukan += d.pemasukan;
             totalPengeluaran += d.pengeluaran;
@@ -853,18 +871,18 @@ function renderNeraca() {
     let tfoot;
     if (denganPemasukan) {
         tfoot = `<tr>
-            <td colspan="3" class="text-end"><b>Total Keseluruhan</b></td>
-            <td class="text-end text-success"><b>Rp ${Number(totalPemasukan).toLocaleString('id-ID')}</b></td>
-            <td class="text-end text-danger"><b>Rp ${Number(totalPengeluaran).toLocaleString('id-ID')}</b></td>
+            <td colspan="3" class="text-end"><b class="label-total">Total Keseluruhan</b></td>
+            <td class="text-end text-success nilai-total"><b>Rp ${Number(totalPemasukan).toLocaleString('id-ID')}</b></td>
+            <td class="text-end text-danger nilai-total"><b>Rp ${Number(totalPengeluaran).toLocaleString('id-ID')}</b></td>
         </tr>
         <tr class="table-warning">
-            <td colspan="3" class="text-end fs-5"><b>Saldo Akhir</b></td>
-            <td colspan="2" class="text-center fs-5 text-dark"><b>Rp ${Number(totalPemasukan - totalPengeluaran).toLocaleString('id-ID')}</b></td>
+            <td colspan="3" class="text-end fs-5"><b class="label-total">Saldo Akhir</b></td>
+            <td colspan="2" class="text-center fs-5 text-dark nilai-total"><b>Rp ${Number(totalPemasukan - totalPengeluaran).toLocaleString('id-ID')}</b></td>
         </tr>`;
     } else {
         tfoot = `<tr class="table-warning">
-            <td colspan="3" class="text-end fs-5"><b>Total Pengeluaran ${esc(lokasi)}</b></td>
-            <td class="text-end fs-5 text-danger"><b>Rp ${Number(totalPengeluaran).toLocaleString('id-ID')}</b></td>
+            <td colspan="3" class="text-end fs-5"><b class="label-total">Total Pengeluaran ${esc(lokasi)}</b></td>
+            <td class="text-end fs-5 text-danger nilai-total"><b>Rp ${Number(totalPengeluaran).toLocaleString('id-ID')}</b></td>
         </tr>`;
     }
 
@@ -1275,8 +1293,8 @@ function renderPresensiHarian(siswaList, namaGrup, isLocked = false, sesi = '') 
             <tr>
                 <td class="text-center">${index + 1}</td>
                 <td class="fw-semibold text-start">${esc(siswa.nama)}</td>
-                <td class="text-center"><span class="badge bg-light text-dark border">${esc(namaGrup)}</span></td>
-                <td class="text-center"><span class="badge bg-light text-dark border">${esc(sesi || 'Belum Dipilih')}</span></td>
+                <td class="text-center berulang"><span class="badge bg-light text-dark border">${esc(namaGrup)}</span></td>
+                <td class="text-center berulang"><span class="badge bg-light text-dark border">${esc(sesi || 'Belum Dipilih')}</span></td>
                 <td class="text-center">
                     ${btnHadirHtml}
                 </td>
@@ -1374,7 +1392,7 @@ function renderRekapTableOnly(rekapList, namaGrup) {
             <tr>
                 <td class="text-center">${index + 1}</td>
                 <td class="fw-semibold text-start">${esc(r.nama)}</td>
-                <td class="text-center"><span class="badge bg-light text-dark border">${esc(namaGrup)}</span></td>
+                <td class="text-center berulang"><span class="badge bg-light text-dark border">${esc(namaGrup)}</span></td>
                 <td class="fw-bold text-center">${r.total}</td>
                 <td class="fw-bold text-success text-center">${r.hadir}</td>
                 <td class="text-center"><span class="badge ${badgeClass}">${esc(r.persentase)}</span></td>
@@ -1582,7 +1600,7 @@ function renderTableCetak() {
             tbody += `<tr>
                 <td>${esc(row[1])}</td><td><span class="badge bg-light text-dark border">${esc(row[2])}</span></td>
                 <td class="fw-medium text-start">${esc(row[3])}</td>
-                <td><button class="btn btn-action" data-klik="cetak-ulang" data-indeks="${window.riwayatKuitansi.indexOf(row)}"><i class="bi bi-printer me-1"></i> Cetak PDF</button></td>
+                <td><button class="btn btn-action" data-klik="cetak-ulang" data-indeks="${window.riwayatKuitansi.indexOf(row)}"><i class="bi bi-printer me-1"></i> <span>Cetak<span class="cetak-pdf"> PDF</span></span></button></td>
             </tr>`;
         }
     }
@@ -1664,7 +1682,7 @@ function eksporTotalMengajarKeExcel() {
 // MULAI
 // ==========================================
 pasangPenghubung();
-pantauTabelHp();
+pantauTabel();
 document.querySelectorAll('.section').forEach(menu => {
     const pertama = menu.querySelector('.tab-bagian');
     if (pertama) bukaBagian(menu, pertama.dataset.buka);

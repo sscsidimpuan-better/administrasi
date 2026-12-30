@@ -15,7 +15,7 @@
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="stylesheet" href="bootstrap.min.css">
     <link rel="stylesheet" href="bootstrap-icons.min.css">
-    <link rel="stylesheet" href="style.css?v=2026.12.30-3">
+    <link rel="stylesheet" href="style.css?v=2026.12.30-4">
 </head>
 <body class="di-login">
 
@@ -137,7 +137,7 @@
                                         <h5 class="mb-0" style="color: var(--dark-green); font-weight: 700;">5 Transaksi Pembayaran</h5>
                                     </div>
                                     <div class="table-responsive">
-                                        <table data-hp="s|k|u" class="table table-hover mb-0">
+                                        <table data-utama="2" class="table table-hover mb-0">
                                             <thead>
                                                 <tr><th>Tanggal Transaksi</th><th>No Kuitansi</th><th>Nama Siswa</th></tr>
                                             </thead>
@@ -155,7 +155,7 @@
                                         <h5 class="mb-0" style="color: var(--dark-green); font-weight: 700;">5 Transaksi Pengeluaran</h5>
                                     </div>
                                     <div class="table-responsive">
-                                        <table data-hp="s|u|k" class="table table-hover mb-0">
+                                        <table data-utama="1" class="table table-hover mb-0">
                                             <thead>
                                                 <tr><th>Tanggal Transaksi</th><th>Nama Pengeluaran</th><th>Harga (Rp)</th></tr>
                                             </thead>
@@ -199,7 +199,7 @@
                             <button class="btn btn-primary-custom px-4" type="button" data-klik="cariRiwayatSiswa">Cari Data</button>
                             </div>
                             <div class="table-responsive mb-3 border rounded">
-                              <table data-hp="u|k" class="table table-hover mb-0">
+                              <table data-utama="0" class="table table-hover mb-0">
                                   <thead><tr><th>Status Bayar</th><th>No Kuitansi</th></tr></thead>
                                   <tbody id="table-riwayat-body">
                                     <tr><td colspan="2" class="text-center text-muted py-4">Silakan cari nama siswa terlebih dahulu.</td></tr>
@@ -235,7 +235,7 @@
                             </div>
                           </div>
                           <div class="table-responsive border rounded">
-                            <table data-hp="s|s|u|k" class="table table-hover mb-0">
+                            <table data-utama="2" class="table table-hover mb-0">
                                 <thead><tr><th>Tanggal Transaksi</th><th>No Kuitansi</th><th>Nama Siswa</th><th>Aksi</th></tr></thead>
                                 <tbody id="table-cetak-body">
                                   <tr><td colspan="4" class="text-center py-4 text-muted"><div class="spinner-border spinner-border-sm me-2"></div>Memuat data riwayat...</td></tr>
@@ -269,7 +269,7 @@
                           </div>
                           
                           <div class="table-responsive border rounded">
-                            <table data-hp="s|s|u|k|k|s:Cicilan ke-" class="table table-hover mb-0" id="tabelPembayaranLengkap">
+                            <table data-utama="2" class="table table-hover mb-0" id="tabelPembayaranLengkap">
                                 <thead>
                                   <tr>
                                       <th>Tanggal Transaksi</th>
@@ -285,8 +285,8 @@
                                 </tbody>
                                 <tfoot id="foot-pembayaran-lengkap" class="table-light fw-bold" style="display:none;">
                                   <tr>
-                                      <td colspan="3" class="text-end">Jumlah Uang Yang Telah Masuk:</td>
-                                      <td class="text-end text-success" id="total-pembayaran-lengkap">Rp 0</td>
+                                      <td colspan="3" class="text-end"><span class="label-total">Jumlah Uang Yang Telah Masuk:</span></td>
+                                      <td class="text-end text-success nilai-total" id="total-pembayaran-lengkap">Rp 0</td>
                                       <td colspan="2"></td>
                                   </tr>
                                 </tfoot>
@@ -311,7 +311,7 @@
                           </div>
                           
                           <div class="table-responsive border rounded">
-                            <table data-hp="-|u|s:Terbayar|k:Sisa" id="tabelPermintaanPembayaran" class="table table-hover mb-0">
+                            <table data-utama="1" id="tabelPermintaanPembayaran" class="table table-hover mb-0">
                                 <thead>
                                   <tr>
                                       <th width="10%">No</th>
@@ -366,15 +366,15 @@
                                 </div>
                             </div>
                             <div class="table-responsive border rounded">
-                                <table data-hp="-|s|u|s|k|k" class="table table-hover mb-0" id="tabelPengeluaran">
+                                <table data-utama="2" class="table table-hover mb-0" id="tabelPengeluaran">
                                     <thead><tr><th>No</th><th>Tanggal Transaksi</th><th>Nama Pengeluaran</th><th>Lokasi</th><th>Harga (Rp)</th><th>Aksi</th></tr></thead>
                                     <tbody id="table-pengeluaran-body">
                                         <tr><td colspan="6" class="text-center py-4 text-muted">Memuat data pengeluaran...</td></tr>
                                     </tbody>
                                     <tfoot id="foot-pengeluaran" class="table-light fw-bold" style="display:none;">
                                         <tr>
-                                            <td colspan="4" class="text-end"><span id="label-total-pengeluaran">Jumlah Uang Keluar:</span></td>
-                                            <td class="text-end text-danger" id="total-pengeluaran">Rp 0</td>
+                                            <td colspan="4" class="text-end"><span class="label-total" id="label-total-pengeluaran">Jumlah Uang Keluar:</span></td>
+                                            <td class="text-end text-danger nilai-total" id="total-pengeluaran">Rp 0</td>
                                             <td></td>
                                         </tr>
                                     </tfoot>
@@ -418,7 +418,7 @@
                         </div>
 
                         <div class="table-responsive border rounded">
-                              <table data-hp="-|s|u|k:Masuk|k:Keluar" id="tabelNeraca" class="table table-hover mb-0">
+                              <table data-utama="2" id="tabelNeraca" class="table table-hover mb-0">
                                 <thead id="head-neraca">
                                     <tr>
                                         <th width="5%">No</th>
@@ -475,7 +475,7 @@
                                 <h5 class="mb-0 fw-bold" style="color: var(--teal);">1. Data Jadwal Les Reguler</h5>
                             </div>
                             <div class="table-responsive border rounded mb-4">
-                                <table data-hp="-|s|u|k|s|s" class="table table-hover mb-0">
+                                <table data-utama="2" class="table table-hover mb-0">
                                     <thead>
                                         <tr>
                                             <th>No</th>
@@ -497,7 +497,7 @@
                                 <h5 class="mb-0 fw-bold" style="color: var(--teal);">2. Data Sesi Diskusi</h5>
                             </div>
                             <div class="table-responsive border rounded mb-4">
-                                <table data-hp="-|s|u|k" class="table table-hover mb-0">
+                                <table data-utama="2" class="table table-hover mb-0">
                                     <thead>
                                         <tr>
                                             <th>No</th>
@@ -536,7 +536,7 @@
 
                             <!-- Container Tabel Rekapitulasi -->
                             <div class="table-responsive border rounded">
-                                <table id="tabelRekapTutor" class="table table-bordered table-hover mb-0">
+                                <table data-utama="1" id="tabelRekapTutor" class="table table-bordered table-hover mb-0">
                                     <thead class="table-light text-muted small text-uppercase">
                                         <!-- Header akan dibuat dinamis melalui JavaScript -->
                                     </thead>
@@ -607,13 +607,13 @@
                                   </select>
                               </div>
                                 <div class="table-responsive border rounded">
-                                    <table data-hp="-|u|-|-|k|s" class="table table-hover mb-0">
+                                    <table data-utama="1" class="table table-hover mb-0">
                                         <thead>
                                             <tr>
                                                 <th width="5%">No</th>
                                                 <th width="35%">Nama Siswa</th>
-                                                <th width="20%">Nama Grup</th>
-                                                <th width="20%" class="text-center">Les Ke-</th>
+                                                <th width="20%" class="berulang">Nama Grup</th>
+                                                <th width="20%" class="text-center berulang">Les Ke-</th>
                                                 <th width="20%" class="text-center">Status Hadir</th>
                                                 <th width="20%" class="text-center">Status Simpan</th>
                                             </tr>
@@ -653,12 +653,12 @@
                               </div>
 
                               <div class="table-responsive border rounded mb-4">
-                                  <table data-hp="-|u|-|s:Pertemuan|s:Hadir|k" id="tabelRekapKehadiran" class="table table-hover mb-0">
+                                  <table data-utama="1" id="tabelRekapKehadiran" class="table table-hover mb-0">
                                       <thead>
                                           <tr>
                                               <th>No</th>
                                               <th>Nama Siswa</th>
-                                              <th>Nama Grup</th>
+                                              <th class="berulang">Nama Grup</th>
                                               <th class="text-center">Jumlah Pertemuan</th>
                                               <th class="text-center">Jumlah Hadir</th>
                                               <th class="text-center">Persentase</th>
@@ -856,8 +856,8 @@
     </div>
 
     <script src="bootstrap.bundle.min.js"></script>
-    <script src="config.js?v=2026.12.30-3"></script>
-    <script src="app.js?v=2026.12.30-3"></script>
+    <script src="config.js?v=2026.12.30-4"></script>
+    <script src="app.js?v=2026.12.30-4"></script>
     <script src="xlsx.full.min.js" async></script>
 </body>
 </html>
